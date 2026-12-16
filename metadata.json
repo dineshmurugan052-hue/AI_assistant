@@ -1,0 +1,6 @@
+{
+  "name": "Batch & Student Attendance Copilot",
+  "description": "Batch & Student Attendance Copilot with daily attendance tracking, weekly project tracking, reports, strict guidelines RAG, and AI voice/chat assistant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

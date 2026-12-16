@@ -1,9 +1,0 @@
-fastapi
-uvicorn
-mysql-connector-python
-streamlit
-requests
-chromadb
-python-dotenv
-pandas
-google-genai
