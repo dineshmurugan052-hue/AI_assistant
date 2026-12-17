@@ -1,0 +1,651 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Security Primitives ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidKeywordList(listVal, minItems, maxItems) {
+      return listVal is list &&
+        listVal.size() >= minItems &&
+        listVal.size() <= maxItems &&
+        (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() >= 1 && listVal[0].size() <= 80));
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserPublicProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.displayName is string &&
+        data.displayName.size() >= 1 &&
+        data.displayName.size() <= 100 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data) {
+      return data.keys().hasAll(['uid', 'email', 'authProvider', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'authProvider', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 254 &&
+        data.authProvider is string &&
+        data.authProvider.size() >= 1 &&
+        data.authProvider.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUploadedFile(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'uploaderName',
+          'fileName',
+          'storagePath',
+          'downloadUrl',
+          'contentType',
+          'sizeBytes',
+          'category',
+          'batchId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'uploaderName',
+          'fileName',
+          'storagePath',
+          'downloadUrl',
+          'contentType',
+          'sizeBytes',
+          'category',
+          'batchId',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.uploaderName is string &&
+        data.uploaderName.size() >= 1 &&
+        data.uploaderName.size() <= 100 &&
+        data.fileName is string &&
+        data.fileName.size() >= 1 &&
+        data.fileName.size() <= 200 &&
+        data.storagePath is string &&
+        data.storagePath.size() >= 5 &&
+        data.storagePath.size() <= 400 &&
+        data.storagePath.matches('^uploads/' + request.auth.uid + '/.+$') &&
+        data.downloadUrl is string &&
+        data.downloadUrl.size() >= 10 &&
+        data.downloadUrl.size() <= 2000 &&
+        data.downloadUrl.matches('^https://.+$') &&
+        data.contentType is string &&
+        data.contentType.size() >= 1 &&
+        data.contentType.size() <= 150 &&
+        (data.sizeBytes is int || data.sizeBytes is float) &&
+        data.sizeBytes > 0 &&
+        data.sizeBytes <= 26214400 &&
+        data.category in [
+          'Project Deliverables',
+          'Student Submissions',
+          'Attendance Sheets',
+          'Course Resources',
+          'Daily Tasks'
+        ] &&
+        data.batchId is int &&
+        data.batchId >= 1 &&
+        data.batchId <= 1000 &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBatchRecord(data) {
+      return data.keys().hasAll(['ownerId', 'batchId', 'batchName', 'timing', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'batchId', 'batchName', 'timing', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.batchId is int &&
+        data.batchId >= 1 &&
+        data.batchId <= 1000 &&
+        data.batchName is string &&
+        data.batchName.size() >= 1 &&
+        data.batchName.size() <= 100 &&
+        data.timing is string &&
+        data.timing.size() >= 1 &&
+        data.timing.size() <= 60 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStudentRecord(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'studentCode',
+          'studentName',
+          'batchId',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'studentCode',
+          'studentName',
+          'batchId',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.studentCode is string &&
+        data.studentCode.size() >= 1 &&
+        data.studentCode.size() <= 40 &&
+        data.studentName is string &&
+        data.studentName.size() >= 1 &&
+        data.studentName.size() <= 120 &&
+        data.batchId is int &&
+        data.batchId >= 1 &&
+        data.batchId <= 1000 &&
+        data.status is string &&
+        data.status.size() >= 1 &&
+        data.status.size() <= 30 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAttendanceEntry(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'studentCode',
+          'batchId',
+          'attDate',
+          'attStatus',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'studentCode',
+          'batchId',
+          'attDate',
+          'attStatus',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.studentCode is string &&
+        data.studentCode.size() >= 1 &&
+        data.studentCode.size() <= 40 &&
+        data.batchId is int &&
+        data.batchId >= 1 &&
+        data.batchId <= 1000 &&
+        data.attDate is string &&
+        data.attDate.size() >= 8 &&
+        data.attDate.size() <= 20 &&
+        data.attStatus in ['Present', 'Online', 'Absent'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProjectEntry(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'studentCode',
+          'batchId',
+          'weekLabel',
+          'projStatus',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'studentCode',
+          'batchId',
+          'weekLabel',
+          'projStatus',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.studentCode is string &&
+        data.studentCode.size() >= 1 &&
+        data.studentCode.size() <= 40 &&
+        data.batchId is int &&
+        data.batchId >= 1 &&
+        data.batchId <= 1000 &&
+        data.weekLabel is string &&
+        data.weekLabel.size() >= 1 &&
+        data.weekLabel.size() <= 120 &&
+        data.projStatus in ['Completed', 'In Progress', 'Not Started'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDailyTask(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'taskId',
+          'batchId',
+          'taskDate',
+          'title',
+          'notes',
+          'keywords',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'taskId',
+          'batchId',
+          'taskDate',
+          'title',
+          'notes',
+          'fileName',
+          'downloadUrl',
+          'storagePath',
+          'contentType',
+          'sizeBytes',
+          'keywords',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.taskId) &&
+        data.batchId is int &&
+        data.batchId >= 1 &&
+        data.batchId <= 1000 &&
+        data.taskDate is string &&
+        data.taskDate.size() >= 8 &&
+        data.taskDate.size() <= 20 &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 160 &&
+        data.notes is string &&
+        data.notes.size() <= 2000 &&
+        isValidKeywordList(data.keywords, 0, 25) &&
+        (!('fileName' in data) || (data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200)) &&
+        (!('downloadUrl' in data) || (
+          data.downloadUrl is string &&
+          data.downloadUrl.size() >= 5 &&
+          data.downloadUrl.size() <= 2000 &&
+          (data.downloadUrl.matches('^https://.+$') || data.downloadUrl.matches('^/api/tasks/files/.+$'))
+        )) &&
+        (!('storagePath' in data) || (data.storagePath is string && data.storagePath.size() >= 1 && data.storagePath.size() <= 400)) &&
+        (!('contentType' in data) || (data.contentType is string && data.contentType.size() >= 1 && data.contentType.size() <= 150)) &&
+        (!('sizeBytes' in data) || ((data.sizeBytes is int || data.sizeBytes is float) && data.sizeBytes >= 0 && data.sizeBytes <= 26214400)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTaskCompletion(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'taskId',
+          'studentCode',
+          'batchId',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'taskId',
+          'studentCode',
+          'batchId',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.taskId) &&
+        data.studentCode is string &&
+        data.studentCode.size() >= 1 &&
+        data.studentCode.size() <= 40 &&
+        data.batchId is int &&
+        data.batchId >= 1 &&
+        data.batchId <= 1000 &&
+        data.status in ['Completed', 'In Progress', 'Not Started'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRagKeywordDoc(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'entityType',
+          'entityId',
+          'batchId',
+          'title',
+          'content',
+          'keywords',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'entityType',
+          'entityId',
+          'batchId',
+          'title',
+          'content',
+          'keywords',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.entityType in ['attendance', 'project', 'task', 'student', 'guideline'] &&
+        data.entityId is string &&
+        data.entityId.size() >= 1 &&
+        data.entityId.size() <= 120 &&
+        data.batchId is int &&
+        data.batchId >= 0 &&
+        data.batchId <= 1000 &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 200 &&
+        data.content is string &&
+        data.content.size() >= 1 &&
+        data.content.size() <= 2000 &&
+        isValidKeywordList(data.keywords, 1, 25) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId}/public/{docId} {
+      allow get: if isSignedIn() && isValidId(userId) && isValidId(docId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        isValidUserPublicProfile(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        isValidUserPublicProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+      allow delete: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(docId);
+    }
+
+    match /users/{userId}/private/{docId} {
+      allow get: if isSignedIn() && isOwner(userId) && isValidId(userId) && isValidId(docId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        isValidUserPrivateInfo(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        isValidUserPrivateInfo(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'authProvider', 'updatedAt']);
+      allow delete: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(docId);
+    }
+
+    match /uploadedFiles/{fileId} {
+      allow get: if isSignedIn() && isValidId(fileId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerified() &&
+        isValidId(fileId) &&
+        isValidUploadedFile(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(fileId) &&
+        existing().ownerId == request.auth.uid &&
+        isValidUploadedFile(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().storagePath == existing().storagePath &&
+        incoming().downloadUrl == existing().downloadUrl &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['category', 'batchId', 'notes', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['fileName', 'notes', 'updatedAt'])
+        );
+      allow delete: if isVerified() && isValidId(fileId) && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/batches/{docId} {
+      allow get: if isSignedIn() && isOwner(userId) && isValidId(userId) && isValidId(docId);
+      allow list: if isSignedIn() && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        isValidBatchRecord(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        existing().ownerId == request.auth.uid &&
+        isValidBatchRecord(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().batchId == existing().batchId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['batchName', 'timing', 'updatedAt']);
+      allow delete: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(docId) && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/students/{docId} {
+      allow get: if isSignedIn() && isOwner(userId) && isValidId(userId) && isValidId(docId);
+      allow list: if isSignedIn() && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        isValidStudentRecord(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        existing().ownerId == request.auth.uid &&
+        isValidStudentRecord(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().studentCode == existing().studentCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'batchId', 'status', 'updatedAt']);
+      allow delete: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(docId) && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/attendanceRecords/{docId} {
+      allow get: if isSignedIn() && isOwner(userId) && isValidId(userId) && isValidId(docId);
+      allow list: if isSignedIn() && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        isValidAttendanceEntry(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        existing().ownerId == request.auth.uid &&
+        isValidAttendanceEntry(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().studentCode == existing().studentCode &&
+        incoming().attDate == existing().attDate &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['batchId', 'attStatus', 'updatedAt']);
+      allow delete: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(docId) && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/projectRecords/{docId} {
+      allow get: if isSignedIn() && isOwner(userId) && isValidId(userId) && isValidId(docId);
+      allow list: if isSignedIn() && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        isValidProjectEntry(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        existing().ownerId == request.auth.uid &&
+        isValidProjectEntry(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().studentCode == existing().studentCode &&
+        incoming().weekLabel == existing().weekLabel &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['batchId', 'projStatus', 'updatedAt']);
+      allow delete: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(docId) && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/dailyTasks/{docId} {
+      allow get: if isSignedIn() && isOwner(userId) && isValidId(userId) && isValidId(docId);
+      allow list: if isSignedIn() && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        isValidDailyTask(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        existing().ownerId == request.auth.uid &&
+        isValidDailyTask(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().taskId == existing().taskId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'batchId',
+          'taskDate',
+          'title',
+          'notes',
+          'fileName',
+          'downloadUrl',
+          'storagePath',
+          'contentType',
+          'sizeBytes',
+          'keywords',
+          'updatedAt'
+        ]);
+      allow delete: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(docId) && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/taskCompletions/{docId} {
+      allow get: if isSignedIn() && isOwner(userId) && isValidId(userId) && isValidId(docId);
+      allow list: if isSignedIn() && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        isValidTaskCompletion(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        existing().ownerId == request.auth.uid &&
+        isValidTaskCompletion(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().taskId == existing().taskId &&
+        incoming().studentCode == existing().studentCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['batchId', 'status', 'updatedAt']);
+      allow delete: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(docId) && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/ragKeywords/{docId} {
+      allow get: if isSignedIn() && isOwner(userId) && isValidId(userId) && isValidId(docId);
+      allow list: if isSignedIn() && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        isValidRagKeywordDoc(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(docId) &&
+        existing().ownerId == request.auth.uid &&
+        isValidRagKeywordDoc(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().entityType == existing().entityType &&
+        incoming().entityId == existing().entityId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['batchId', 'title', 'content', 'keywords', 'updatedAt']);
+      allow delete: if isVerified() && isOwner(userId) && isValidId(userId) && isValidId(docId) && existing().ownerId == request.auth.uid;
+    }
+  }
+}

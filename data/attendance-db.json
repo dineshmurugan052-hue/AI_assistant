@@ -1,0 +1,830 @@
+{
+  "nextBatchId": 4,
+  "projectWeeks": [
+    "Week 1 (SQL Opt.)",
+    "Week 2 (RAG Pipeline)",
+    "Week 3 (Gemini App)"
+  ],
+  "batches": [
+    {
+      "batch_id": 1,
+      "batch_name": "Batch 1",
+      "timing": "10:30 AM"
+    },
+    {
+      "batch_id": 2,
+      "batch_name": "Batch 2",
+      "timing": "12:00 PM"
+    },
+    {
+      "batch_id": 3,
+      "batch_name": "Batch 3",
+      "timing": "3:00 PM"
+    }
+  ],
+  "students": [
+    {
+      "student_code": "STU101",
+      "student_name": "Aarav Kumar",
+      "batch_id": 1,
+      "status": "Active"
+    },
+    {
+      "student_code": "STU102",
+      "student_name": "Priya Nair",
+      "batch_id": 1,
+      "status": "Active"
+    },
+    {
+      "student_code": "STU103",
+      "student_name": "Karthik Raj",
+      "batch_id": 1,
+      "status": "Active"
+    },
+    {
+      "student_code": "STU104",
+      "student_name": "Divya Bharathi",
+      "batch_id": 1,
+      "status": "Active"
+    },
+    {
+      "student_code": "STU105",
+      "student_name": "Vignesh S",
+      "batch_id": 2,
+      "status": "Active"
+    },
+    {
+      "student_code": "STU106",
+      "student_name": "Sneha Menon",
+      "batch_id": 2,
+      "status": "Active"
+    },
+    {
+      "student_code": "STU107",
+      "student_name": "Rahul Verma",
+      "batch_id": 2,
+      "status": "Active"
+    },
+    {
+      "student_code": "STU108",
+      "student_name": "Meenakshi R",
+      "batch_id": 3,
+      "status": "Active"
+    },
+    {
+      "student_code": "STU109",
+      "student_name": "Arjun Prakash",
+      "batch_id": 3,
+      "status": "Active"
+    },
+    {
+      "student_code": "STU110",
+      "student_name": "Nithya Devi",
+      "batch_id": 3,
+      "status": "Active"
+    },
+    {
+      "student_code": "STU111",
+      "student_name": "dinesh",
+      "batch_id": 1,
+      "status": "Active"
+    },
+    {
+      "student_code": "STU112",
+      "student_name": "dineshkumar",
+      "batch_id": 1,
+      "status": "Active"
+    }
+  ],
+  "attendance": [
+    {
+      "student_code": "STU101",
+      "batch_id": 1,
+      "att_date": "2026-12-13",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU101",
+      "batch_id": 1,
+      "att_date": "2026-12-14",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU101",
+      "batch_id": 1,
+      "att_date": "2026-12-15",
+      "att_status": "Online"
+    },
+    {
+      "student_code": "STU101",
+      "batch_id": 1,
+      "att_date": "2026-12-16",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU101",
+      "batch_id": 1,
+      "att_date": "2026-12-17",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU102",
+      "batch_id": 1,
+      "att_date": "2026-12-13",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU102",
+      "batch_id": 1,
+      "att_date": "2026-12-14",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU102",
+      "batch_id": 1,
+      "att_date": "2026-12-15",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU102",
+      "batch_id": 1,
+      "att_date": "2026-12-16",
+      "att_status": "Online"
+    },
+    {
+      "student_code": "STU102",
+      "batch_id": 1,
+      "att_date": "2026-12-17",
+      "att_status": "Online"
+    },
+    {
+      "student_code": "STU103",
+      "batch_id": 1,
+      "att_date": "2026-12-13",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU103",
+      "batch_id": 1,
+      "att_date": "2026-12-14",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU103",
+      "batch_id": 1,
+      "att_date": "2026-12-15",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU103",
+      "batch_id": 1,
+      "att_date": "2026-12-16",
+      "att_status": "Online"
+    },
+    {
+      "student_code": "STU103",
+      "batch_id": 1,
+      "att_date": "2026-12-17",
+      "att_status": "Online"
+    },
+    {
+      "student_code": "STU104",
+      "batch_id": 1,
+      "att_date": "2026-12-13",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU104",
+      "batch_id": 1,
+      "att_date": "2026-12-14",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU104",
+      "batch_id": 1,
+      "att_date": "2026-12-15",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU104",
+      "batch_id": 1,
+      "att_date": "2026-12-16",
+      "att_status": "Online"
+    },
+    {
+      "student_code": "STU104",
+      "batch_id": 1,
+      "att_date": "2026-12-17",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU105",
+      "batch_id": 2,
+      "att_date": "2026-12-13",
+      "att_status": "Online"
+    },
+    {
+      "student_code": "STU105",
+      "batch_id": 2,
+      "att_date": "2026-12-14",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU105",
+      "batch_id": 2,
+      "att_date": "2026-12-15",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU105",
+      "batch_id": 2,
+      "att_date": "2026-12-16",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU105",
+      "batch_id": 2,
+      "att_date": "2026-12-17",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU106",
+      "batch_id": 2,
+      "att_date": "2026-12-13",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU106",
+      "batch_id": 2,
+      "att_date": "2026-12-14",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU106",
+      "batch_id": 2,
+      "att_date": "2026-12-15",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU106",
+      "batch_id": 2,
+      "att_date": "2026-12-16",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU106",
+      "batch_id": 2,
+      "att_date": "2026-12-17",
+      "att_status": "Online"
+    },
+    {
+      "student_code": "STU107",
+      "batch_id": 2,
+      "att_date": "2026-12-13",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU107",
+      "batch_id": 2,
+      "att_date": "2026-12-14",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU107",
+      "batch_id": 2,
+      "att_date": "2026-12-15",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU107",
+      "batch_id": 2,
+      "att_date": "2026-12-16",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU107",
+      "batch_id": 2,
+      "att_date": "2026-12-17",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU108",
+      "batch_id": 3,
+      "att_date": "2026-12-13",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU108",
+      "batch_id": 3,
+      "att_date": "2026-12-14",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU108",
+      "batch_id": 3,
+      "att_date": "2026-12-15",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU108",
+      "batch_id": 3,
+      "att_date": "2026-12-16",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU108",
+      "batch_id": 3,
+      "att_date": "2026-12-17",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU109",
+      "batch_id": 3,
+      "att_date": "2026-12-13",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU109",
+      "batch_id": 3,
+      "att_date": "2026-12-14",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU109",
+      "batch_id": 3,
+      "att_date": "2026-12-15",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU109",
+      "batch_id": 3,
+      "att_date": "2026-12-16",
+      "att_status": "Online"
+    },
+    {
+      "student_code": "STU109",
+      "batch_id": 3,
+      "att_date": "2026-12-17",
+      "att_status": "Absent"
+    },
+    {
+      "student_code": "STU110",
+      "batch_id": 3,
+      "att_date": "2026-12-13",
+      "att_status": "Online"
+    },
+    {
+      "student_code": "STU110",
+      "batch_id": 3,
+      "att_date": "2026-12-14",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU110",
+      "batch_id": 3,
+      "att_date": "2026-12-15",
+      "att_status": "Online"
+    },
+    {
+      "student_code": "STU110",
+      "batch_id": 3,
+      "att_date": "2026-12-16",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU110",
+      "batch_id": 3,
+      "att_date": "2026-12-17",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU111",
+      "batch_id": 1,
+      "att_date": "2026-12-16",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU111",
+      "batch_id": 1,
+      "att_date": "2026-12-17",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU112",
+      "batch_id": 1,
+      "att_date": "2026-12-16",
+      "att_status": "Present"
+    },
+    {
+      "student_code": "STU112",
+      "batch_id": 1,
+      "att_date": "2026-12-17",
+      "att_status": "Present"
+    }
+  ],
+  "weeklyProjects": [
+    {
+      "student_code": "STU101",
+      "batch_id": 1,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU101",
+      "batch_id": 1,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU101",
+      "batch_id": 1,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "In Progress"
+    },
+    {
+      "student_code": "STU102",
+      "batch_id": 1,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU102",
+      "batch_id": 1,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "In Progress"
+    },
+    {
+      "student_code": "STU102",
+      "batch_id": 1,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "Not Started"
+    },
+    {
+      "student_code": "STU103",
+      "batch_id": 1,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "In Progress"
+    },
+    {
+      "student_code": "STU103",
+      "batch_id": 1,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "Not Started"
+    },
+    {
+      "student_code": "STU103",
+      "batch_id": 1,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "Not Started"
+    },
+    {
+      "student_code": "STU104",
+      "batch_id": 1,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "In Progress"
+    },
+    {
+      "student_code": "STU104",
+      "batch_id": 1,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU104",
+      "batch_id": 1,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU105",
+      "batch_id": 2,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU105",
+      "batch_id": 2,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "In Progress"
+    },
+    {
+      "student_code": "STU105",
+      "batch_id": 2,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "Not Started"
+    },
+    {
+      "student_code": "STU106",
+      "batch_id": 2,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "Not Started"
+    },
+    {
+      "student_code": "STU106",
+      "batch_id": 2,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "Not Started"
+    },
+    {
+      "student_code": "STU106",
+      "batch_id": 2,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "Not Started"
+    },
+    {
+      "student_code": "STU107",
+      "batch_id": 2,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU107",
+      "batch_id": 2,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU107",
+      "batch_id": 2,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "In Progress"
+    },
+    {
+      "student_code": "STU108",
+      "batch_id": 3,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU108",
+      "batch_id": 3,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU108",
+      "batch_id": 3,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU109",
+      "batch_id": 3,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU109",
+      "batch_id": 3,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "Not Started"
+    },
+    {
+      "student_code": "STU109",
+      "batch_id": 3,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "Not Started"
+    },
+    {
+      "student_code": "STU110",
+      "batch_id": 3,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU110",
+      "batch_id": 3,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU110",
+      "batch_id": 3,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "In Progress"
+    },
+    {
+      "student_code": "STU111",
+      "batch_id": 1,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "In Progress"
+    },
+    {
+      "student_code": "STU111",
+      "batch_id": 1,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "In Progress"
+    },
+    {
+      "student_code": "STU111",
+      "batch_id": 1,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "In Progress"
+    },
+    {
+      "student_code": "STU112",
+      "batch_id": 1,
+      "week_label": "Week 1 (SQL Opt.)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU112",
+      "batch_id": 1,
+      "week_label": "Week 2 (RAG Pipeline)",
+      "proj_status": "Completed"
+    },
+    {
+      "student_code": "STU112",
+      "batch_id": 1,
+      "week_label": "Week 3 (Gemini App)",
+      "proj_status": "Completed"
+    }
+  ],
+  "dailyTasks": [
+    {
+      "task_id": "task_b1_1",
+      "batch_id": 1,
+      "task_date": "2026-12-17",
+      "title": "SQL & RAG Revision Task",
+      "notes": "1. Review today's SQL JOIN and attendance queries.\n2. Prepare 3 RAG keywords for your current project module.\n3. Upload or mark status once tested.",
+      "keywords": [
+        "daily task",
+        "batch 1",
+        "sql",
+        "rag",
+        "revision",
+        "task",
+        "review",
+        "today",
+        "join",
+        "attendance",
+        "queries",
+        "prepare",
+        "keywords",
+        "current",
+        "project",
+        "module",
+        "upload",
+        "or",
+        "mark",
+        "status",
+        "once",
+        "tested"
+      ],
+      "created_at": "2026-12-17T21:01:02.940Z",
+      "updated_at": "2026-12-17T21:01:02.940Z"
+    },
+    {
+      "task_id": "task_b2_1",
+      "batch_id": 2,
+      "task_date": "2026-12-17",
+      "title": "SQL & RAG Revision Task",
+      "notes": "1. Review today's SQL JOIN and attendance queries.\n2. Prepare 3 RAG keywords for your current project module.\n3. Upload or mark status once tested.",
+      "keywords": [
+        "daily task",
+        "batch 2",
+        "sql",
+        "rag",
+        "revision",
+        "task",
+        "review",
+        "today",
+        "join",
+        "attendance",
+        "queries",
+        "prepare",
+        "keywords",
+        "current",
+        "project",
+        "module",
+        "upload",
+        "or",
+        "mark",
+        "status",
+        "once",
+        "tested"
+      ],
+      "created_at": "2026-12-17T21:01:02.940Z",
+      "updated_at": "2026-12-17T21:01:02.940Z"
+    },
+    {
+      "task_id": "task_b3_1",
+      "batch_id": 3,
+      "task_date": "2026-12-17",
+      "title": "SQL & RAG Revision Task",
+      "notes": "1. Review today's SQL JOIN and attendance queries.\n2. Prepare 3 RAG keywords for your current project module.\n3. Upload or mark status once tested.",
+      "keywords": [
+        "daily task",
+        "batch 3",
+        "sql",
+        "rag",
+        "revision",
+        "task",
+        "review",
+        "today",
+        "join",
+        "attendance",
+        "queries",
+        "prepare",
+        "keywords",
+        "current",
+        "project",
+        "module",
+        "upload",
+        "or",
+        "mark",
+        "status",
+        "once",
+        "tested"
+      ],
+      "created_at": "2026-12-17T21:01:02.940Z",
+      "updated_at": "2026-12-17T21:01:02.940Z"
+    }
+  ],
+  "taskCompletions": [
+    {
+      "task_id": "task_b1_1",
+      "student_code": "STU101",
+      "batch_id": 1,
+      "status": "Completed",
+      "updated_at": "2026-12-17T21:23:13.559Z"
+    },
+    {
+      "task_id": "task_b1_1",
+      "student_code": "STU102",
+      "batch_id": 1,
+      "status": "In Progress",
+      "updated_at": "2026-12-17T21:23:13.559Z"
+    },
+    {
+      "task_id": "task_b1_1",
+      "student_code": "STU103",
+      "batch_id": 1,
+      "status": "Not Started",
+      "updated_at": "2026-12-17T21:23:13.559Z"
+    },
+    {
+      "task_id": "task_b1_1",
+      "student_code": "STU104",
+      "batch_id": 1,
+      "status": "Not Started",
+      "updated_at": "2026-12-17T21:23:13.559Z"
+    },
+    {
+      "task_id": "task_b1_1",
+      "student_code": "STU111",
+      "batch_id": 1,
+      "status": "Completed",
+      "updated_at": "2026-12-17T21:23:13.559Z"
+    },
+    {
+      "task_id": "task_b1_1",
+      "student_code": "STU112",
+      "batch_id": 1,
+      "status": "Not Started",
+      "updated_at": "2026-12-17T21:23:13.559Z"
+    },
+    {
+      "task_id": "task_b2_1",
+      "student_code": "STU105",
+      "batch_id": 2,
+      "status": "Completed",
+      "updated_at": "2026-12-17T21:01:02.940Z"
+    },
+    {
+      "task_id": "task_b2_1",
+      "student_code": "STU106",
+      "batch_id": 2,
+      "status": "In Progress",
+      "updated_at": "2026-12-17T21:01:02.940Z"
+    },
+    {
+      "task_id": "task_b2_1",
+      "student_code": "STU107",
+      "batch_id": 2,
+      "status": "Not Started",
+      "updated_at": "2026-12-17T21:01:02.940Z"
+    },
+    {
+      "task_id": "task_b3_1",
+      "student_code": "STU108",
+      "batch_id": 3,
+      "status": "Completed",
+      "updated_at": "2026-12-17T21:01:02.940Z"
+    },
+    {
+      "task_id": "task_b3_1",
+      "student_code": "STU109",
+      "batch_id": 3,
+      "status": "In Progress",
+      "updated_at": "2026-12-17T21:01:02.940Z"
+    },
+    {
+      "task_id": "task_b3_1",
+      "student_code": "STU110",
+      "batch_id": 3,
+      "status": "Not Started",
+      "updated_at": "2026-12-17T21:01:02.940Z"
+    }
+  ]
+}

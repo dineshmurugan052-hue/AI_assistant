@@ -1,0 +1,399 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII public display profile for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII record isolated to the owning user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "authProvider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "authProvider", "createdAt", "updatedAt"]
+    },
+    "UploadedFile": {
+      "title": "UploadedFile",
+      "description": "Metadata for a file uploaded to Firebase Storage by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uploaderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "storagePath": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400,
+          "pattern": "^uploads/[a-zA-Z0-9_\\-]+/.+$"
+        },
+        "downloadUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000,
+          "pattern": "^https://.+$"
+        },
+        "contentType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Project Deliverables",
+            "Student Submissions",
+            "Attendance Sheets",
+            "Course Resources",
+            "Daily Tasks"
+          ]
+        },
+        "batchId": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "uploaderName",
+        "fileName",
+        "storagePath",
+        "downloadUrl",
+        "contentType",
+        "sizeBytes",
+        "category",
+        "batchId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BatchRecord": {
+      "title": "BatchRecord",
+      "description": "Batch schedule record synced to Firebase Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "batchId": { "type": "number" },
+        "batchName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "timing": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "batchId", "batchName", "timing", "createdAt", "updatedAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Student roster record synced to Firebase Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "batchId": { "type": "number" },
+        "status": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "studentCode",
+        "studentName",
+        "batchId",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceEntry": {
+      "title": "AttendanceEntry",
+      "description": "Daily attendance record stored in Firebase Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "batchId": { "type": "number" },
+        "attDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "attStatus": {
+          "type": "string",
+          "enum": ["Present", "Online", "Absent"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "studentCode",
+        "batchId",
+        "attDate",
+        "attStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectEntry": {
+      "title": "ProjectEntry",
+      "description": "Weekly project completion status record stored in Firebase Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "batchId": { "type": "number" },
+        "weekLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "projStatus": {
+          "type": "string",
+          "enum": ["Completed", "In Progress", "Not Started"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "studentCode",
+        "batchId",
+        "weekLabel",
+        "projStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "Daily task posted by Ma'am with instructions/notes and an optional shared file.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "taskId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "batchId": { "type": "number" },
+        "taskDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "downloadUrl": { "type": "string", "maxLength": 2000 },
+        "storagePath": { "type": "string", "maxLength": 400 },
+        "contentType": { "type": "string", "maxLength": 150 },
+        "sizeBytes": { "type": "number" },
+        "keywords": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "taskId",
+        "batchId",
+        "taskDate",
+        "title",
+        "notes",
+        "keywords",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TaskCompletion": {
+      "title": "TaskCompletion",
+      "description": "Student completion status for a daily task.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "taskId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "studentCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "batchId": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Completed", "In Progress", "Not Started"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "taskId",
+        "studentCode",
+        "batchId",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RagKeywordDoc": {
+      "title": "RagKeywordDoc",
+      "description": "Indexed RAG keyword document for LLM retrieval across attendance, projects, tasks, students, and guidelines.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "entityType": {
+          "type": "string",
+          "enum": ["attendance", "project", "task", "student", "guideline"]
+        },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "batchId": { "type": "number" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "keywords": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "entityType",
+        "entityId",
+        "batchId",
+        "title",
+        "content",
+        "keywords",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/public/{docId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public display profile for user accounts."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII document strictly accessible to the owner."
+    },
+    "/uploadedFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/UploadedFile" },
+      "description": "Metadata records for files stored in Firebase Storage."
+    },
+    "/users/{userId}/batches/{docId}": {
+      "schema": { "$ref": "#/entities/BatchRecord" },
+      "description": "Synced batch definitions owned by the authenticated user."
+    },
+    "/users/{userId}/students/{docId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Synced student roster owned by the authenticated user."
+    },
+    "/users/{userId}/attendanceRecords/{docId}": {
+      "schema": { "$ref": "#/entities/AttendanceEntry" },
+      "description": "Synced daily attendance records owned by the authenticated user."
+    },
+    "/users/{userId}/projectRecords/{docId}": {
+      "schema": { "$ref": "#/entities/ProjectEntry" },
+      "description": "Synced weekly project status records owned by the authenticated user."
+    },
+    "/users/{userId}/dailyTasks/{docId}": {
+      "schema": { "$ref": "#/entities/DailyTask" },
+      "description": "Daily tasks posted by Ma'am with notes and shared file metadata."
+    },
+    "/users/{userId}/taskCompletions/{docId}": {
+      "schema": { "$ref": "#/entities/TaskCompletion" },
+      "description": "Student completion status per daily task."
+    },
+    "/users/{userId}/ragKeywords/{docId}": {
+      "schema": { "$ref": "#/entities/RagKeywordDoc" },
+      "description": "RAG keywords index across attendance, projects, tasks, and guidelines."
+    }
+  }
+}

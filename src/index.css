@@ -5,3 +5,179 @@ body {
   background-color: #ffffff;
   color: #262730;
 }
+
+@keyframes robot-breathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.012);
+  }
+}
+
+@keyframes robot-flame {
+  0%, 100% {
+    transform: scaleY(0.92) scaleX(0.96);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scaleY(1.16) scaleX(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes robot-flame-inner {
+  0%, 100% {
+    transform: scaleY(0.88) scaleX(0.92);
+  }
+  50% {
+    transform: scaleY(1.18) scaleX(1.08);
+  }
+}
+
+@keyframes robot-spark {
+  0% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(34px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes robot-wave {
+  0%, 100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes robot-tap-ripple {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-robot-breathe {
+  animation: robot-breathe 2.8s ease-in-out infinite;
+}
+
+.animate-robot-flame {
+  animation: robot-flame 0.14s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.animate-robot-flame-inner {
+  animation: robot-flame-inner 0.11s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.animate-robot-spark {
+  animation: robot-spark 0.42s linear infinite;
+}
+
+.animate-robot-wave {
+  animation: robot-wave 0.38s ease-in-out infinite;
+  transform-origin: 215px 245px;
+}
+
+.animate-robot-tap-ripple {
+  animation: robot-tap-ripple 0.55s ease-out forwards;
+}
+
+@keyframes robot-sleep-3d {
+  0%, 100% {
+    transform: perspective(680px) rotateX(2deg) rotateY(-3deg) rotateZ(-1.2deg) translateY(0px) scale3d(1, 0.99, 1);
+  }
+  50% {
+    transform: perspective(680px) rotateX(6.5deg) rotateY(3deg) rotateZ(1.4deg) translateY(3px) scale3d(1.022, 1.018, 1.02);
+  }
+}
+
+@keyframes robot-zzz-float {
+  0% {
+    transform: translate3d(0px, 6px, 0px) scale(0.75) rotate(-6deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(10px, -22px, 12px) scale(1.18) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+.animate-robot-sleep-3d {
+  animation: robot-sleep-3d 3.8s ease-in-out infinite;
+  transform-style: preserve-3d;
+  transform-origin: center 78%;
+}
+
+.animate-robot-zzz-float {
+  animation: robot-zzz-float 2.8s ease-in-out infinite;
+}
+
+@keyframes robot-startle-3d {
+  0% {
+    transform: perspective(650px) translate3d(0px, 12px, 0px) rotateX(8deg) scale3d(0.92, 0.9, 0.95);
+  }
+  14% {
+    transform: perspective(650px) translate3d(0px, -24px, 52px) rotateX(-12deg) rotateZ(-4deg) scale3d(1.14, 1.16, 1.12);
+  }
+  28% {
+    transform: perspective(650px) translate3d(-7px, -16px, 36px) rotateY(-10deg) rotateZ(5deg) scale3d(1.1, 1.08, 1.08);
+  }
+  42% {
+    transform: perspective(650px) translate3d(7px, -18px, 40px) rotateY(10deg) rotateZ(-5deg) scale3d(1.11, 1.09, 1.08);
+  }
+  56% {
+    transform: perspective(650px) translate3d(-5px, -10px, 26px) rotateY(-7deg) rotateZ(3deg) scale3d(1.07, 1.05, 1.05);
+  }
+  70% {
+    transform: perspective(650px) translate3d(5px, -12px, 28px) rotateY(7deg) rotateZ(-3deg) scale3d(1.08, 1.06, 1.06);
+  }
+  84% {
+    transform: perspective(650px) translate3d(0px, 4px, 6px) rotateX(5deg) scale3d(1.03, 0.96, 1);
+  }
+  100% {
+    transform: perspective(650px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes robot-shockwave-3d {
+  0% {
+    transform: perspective(500px) rotateX(58deg) scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: perspective(500px) rotateX(58deg) scale(1.75);
+    opacity: 0;
+  }
+}
+
+.animate-robot-startle-3d {
+  animation: robot-startle-3d 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-style: preserve-3d;
+  transform-origin: center 65%;
+}
+
+.animate-robot-shockwave-3d {
+  animation: robot-shockwave-3d 0.75s ease-out forwards;
+}
+
+
+
